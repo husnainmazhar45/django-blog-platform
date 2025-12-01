@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>All Posts</h2>
+
+{% for post in posts %}
+  <h3>{{ post.title }}</h3>
+  <p>{{ post.content|truncatewords:20 }}</p>
+
+  {% if request.user.is_authenticated and request.user == post.author %}
+      <a href="{% url 'update_post' post.id %}">Edit</a>
+      <a href="{% url 'delete_post' post.id %}">Delete</a>
+  {% endif %}
+{% endfor %}
+
+
+{% endblock %}
+
