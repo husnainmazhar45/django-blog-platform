@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Update Post: {{ post.title }}</h2>
+<h2 class="page-title">Update Post: {{ post.title }}</h2>
 
-<form method="POST" action="?page={{ page }}">
+<form method="POST">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Save Changes</button>
+    <a href="{% url 'post_detail' post.id %}" class="btn-edit" style="margin-left: 10px;">Cancel</a>
 </form>
-
 {% endblock %}

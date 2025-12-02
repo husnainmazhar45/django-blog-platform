@@ -1,0 +1,451 @@
+/* ===================================================
+   GLOBAL STYLES
+=================================================== */
+
+:root {
+    --primary: #4a90e2;
+    --secondary: #ff5252;
+    --background: #f9f9f9;
+    --text-color: #333;
+    --card-bg: #fff;
+    --border-color: #ddd;
+    --nav-bg: #fff;
+}
+
+/* Dark theme variables */
+body.dark-theme {
+    --primary: #5ba3f5;
+    --secondary: #ff6b6b;
+    --background: #1a1a1a;
+    --text-color: #e0e0e0;
+    --card-bg: #2d2d2d;
+    --border-color: #444;
+    --nav-bg: #252525;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Nav */
+nav {
+    background: var(--nav-bg);
+    padding: 10px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav a {
+    margin: 0 10px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav span {
+    margin: 0 10px;
+    font-weight: 500;
+}
+
+/* Main Content */
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+body.dark-theme footer {
+    background: #1a1a1a;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===================================================
+   HEADINGS
+=================================================== */
+h1, h2, h3 {
+    margin-bottom: 10px;
+}
+
+h2.page-title {
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--primary);
+}
+
+/* ===================================================
+   POSTS CARD
+=================================================== */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.post-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+body.dark-theme .post-card {
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+}
+
+.post-card-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.post-card-title a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.post-card-title a:hover {
+    color: var(--primary);
+}
+
+.post-card-meta {
+    font-size: 13px;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+body.dark-theme .post-card-meta {
+    color: #aaa;
+}
+
+.post-card-excerpt {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    text-decoration: none;
+}
+
+.category-badge {
+    background: var(--primary);
+    color: white;
+}
+
+.tag-badge {
+    background: #eee;
+    color: #333;
+}
+
+body.dark-theme .tag-badge {
+    background: #444;
+    color: #e0e0e0;
+}
+
+/* Edit/Delete buttons */
+.post-actions {
+    margin-top: 10px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 5px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 5px;
+    font-size: 13px;
+}
+
+.btn-edit {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-delete {
+    background: var(--secondary);
+    color: white;
+}
+
+/* ===================================================
+   FORMS
+=================================================== */
+form {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+form input[type="text"],
+form input[type="password"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 8px 0 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form button:hover {
+    opacity: 0.9;
+}
+
+/* ===================================================
+   PAGINATION
+=================================================== */
+.pagination {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.pagination a {
+    margin: 0 5px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-color);
+    background: var(--card-bg);
+}
+
+.pagination span.current {
+    font-weight: bold;
+    margin: 0 5px;
+}
+
+
+.home-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 40px 30px;
+    max-width: 700px;
+    margin: 40px auto;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+}
+
+body.dark-theme .home-card {
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+
+.center-text {
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+
+.error-text {
+    color: var(--secondary);
+    font-weight: 600;
+    text-align: center;
+}
+
+.center-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ===================================================
+   POST DETAIL
+=================================================== */
+.post-detail {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+body.dark-theme .post-detail {
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+.post-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.post-meta {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 15px;
+}
+
+body.dark-theme .post-meta {
+    color: #aaa;
+}
+
+.post-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-top: 20px;
+}
+
+.post-body hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+.detail-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+}
+
+.detail-actions .btn-edit,
+.detail-actions .btn-delete {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+/* ===================================================
+   MESSAGES
+=================================================== */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+.messages li {
+    padding: 12px 20px;
+    margin: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.messages li.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.messages li.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.messages li.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.messages li.warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+body.dark-theme .messages li.success {
+    background: #1e4620;
+    color: #81c784;
+    border-color: #2e7d32;
+}
+
+body.dark-theme .messages li.error {
+    background: #4a1e1e;
+    color: #ef5350;
+    border-color: #c62828;
+}
+
+body.dark-theme .messages li.info {
+    background: #1e3a3f;
+    color: #4fc3f7;
+    border-color: #0277bd;
+}
+
+body.dark-theme .messages li.warning {
+    background: #3e2e1e;
+    color: #ffb74d;
+    border-color: #f57c00;
+}

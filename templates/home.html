@@ -1,11 +1,16 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Welcome to the Blog Platform</h2>
+<div class="home-card">
+    <h2 class="page-title">Welcome to the Blog Platform</h2>
 
-{% if user.is_authenticated %}
-    <p>You are logged in as {{ user.username }}</p>
-{% else %}
-    <p>You are not logged in.</p>
-{% endif %}
+    {% if user.is_authenticated %}
+        <p class="center-text">You are logged in as <strong>{{ user.username }}</strong></p>
+        <a href="{% url 'post_list' %}" class="btn-edit">View Posts</a>
+    {% else %}
+        <p class="center-text">You are not logged in.</p>
+        <a href="{% url 'login' %}" class="btn-edit">Login</a>
+        <a href="{% url 'register' %}" class="btn-edit">Sign Up</a>
+    {% endif %}
+</div>
 {% endblock %}
