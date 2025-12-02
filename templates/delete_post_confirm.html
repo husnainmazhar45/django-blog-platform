@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -6,10 +5,10 @@
 
 <p>Are you sure you want to delete this post?</p>
 
-<form method="POST">
+<form method="POST" action="?page={{ page }}">
     {% csrf_token %}
     <button type="submit">Yes, delete</button>
-    <a href="{% url 'post_list' %}">Cancel</a>
+    <a href="{% url 'post_list' %}?page={{ page }}">Cancel</a>
 </form>
 
 {% endblock %}

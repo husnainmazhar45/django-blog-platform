@@ -8,11 +8,24 @@
   <p>{{ post.content|truncatewords:20 }}</p>
 
   {% if request.user.is_authenticated and request.user == post.author %}
-      <a href="{% url 'update_post' post.id %}">Edit</a>
-      <a href="{% url 'delete_post' post.id %}">Delete</a>
+      <a href="{% url 'update_post' post.id %}?page={{ posts.number }}">Edit</a>
+      <a href="{% url 'delete_post' post.id %}?page={{ posts.number }}">Delete</a>
   {% endif %}
 {% endfor %}
 
+<div class="pagination">
+    {% if posts.has_previous %}
+        <a href="?page=1">&laquo; first</a>
+        <a href="?page={{ posts.previous_page_number }}">previous</a>
+    {% endif %}
 
+    <span class="current">
+        Page {{ posts.number }} of {{ posts.paginator.num_pages }}.
+    </span>
+
+    {% if posts.has_next %}
+        <a href="?page={{ posts.next_page_number }}">next</a>
+        <a href="?page={{ posts.paginator.num_pages }}">last &raquo;</a>
+    {% endif %}
+</div>
 {% endblock %}
-

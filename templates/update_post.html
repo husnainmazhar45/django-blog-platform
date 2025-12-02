@@ -3,7 +3,7 @@
 {% block content %}
 <h2>Update Post: {{ post.title }}</h2>
 
-<form method="POST">
+<form method="POST" action="?page={{ page }}">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Save Changes</button>
